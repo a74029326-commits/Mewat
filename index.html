@@ -1,0 +1,1307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>LuxeStyle Fashion — Editorial Store</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Montserrat & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            nykaa: '#FC2779',
+            maroon: '#6B0F2B',
+            editorialGray: '#F8F8F8',
+            borderLight: '#EFEFEF',
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Montserrat', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      overflow-x: hidden;
+      background-color: #f4f4f5;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    @keyframes sway {
+      0%, 100% { transform: rotate(-4deg); }
+      50% { transform: rotate(4deg); }
+    }
+    .ornament-sway {
+      transform-origin: top center;
+      animation: sway 3.5s ease-in-out infinite;
+    }
+
+    /* Retro vertical striped festive banner */
+    .festive-stripes {
+      background: repeating-linear-gradient(
+        90deg,
+        #F7DCE6 0px,
+        #F7DCE6 12px,
+        #6B0F2B 12px,
+        #6B0F2B 22px,
+        #E9F2E1 22px,
+        #E9F2E1 30px
+      );
+    }
+
+    .cat-circle.active {
+      border-color: #FC2779;
+      box-shadow: 0 0 0 2.5px rgba(252, 39, 121, 0.3);
+    }
+
+    .thumb-active {
+      border-color: #FC2779 !important;
+      box-shadow: 0 0 0 2px rgba(252, 39, 121, 0.25);
+    }
+
+    /* Strict 3:4 aspect ratio with top-center framing for fashion photos */
+    .product-img-box {
+      aspect-ratio: 3 / 4;
+      width: 100%;
+      overflow: hidden;
+      background-color: #F8F8F8;
+      position: relative;
+    }
+    .product-img-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      display: block;
+    }
+
+    .line-clamp-2 {
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+  </style>
+</head>
+<body class="font-sans text-neutral-900 antialiased flex justify-center min-h-screen">
+
+  <!-- Main Mobile-First Container (Strict 100% width on phones, centered 430px on desktop) -->
+  <div id="app-shell" class="w-full max-w-[430px] bg-white min-h-screen relative shadow-xl overflow-x-hidden border-x border-borderLight">
+
+    <!-- 1. TOP ANNOUNCEMENT BAR -->
+    <div class="bg-gradient-to-r from-maroon via-[#B21A4A] to-nykaa text-white text-[10px] sm:text-[11px] font-medium tracking-wider text-center py-2 px-3">
+      Christmas &amp; New Year Sale Live &nbsp;|&nbsp; All India Delivery in 3–7 Days
+    </div>
+
+    <!-- 2. STICKY WHITE HEADER -->
+    <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-borderLight px-3.5 h-14 flex items-center justify-between">
+      <!-- Left: Hamburger Menu Button -->
+      <button id="menu-open-btn" type="button" aria-label="Open menu" class="p-2 -ml-1.5 rounded-lg hover:bg-neutral-100 active:scale-95 transition">
+        <svg class="w-5 h-5 text-neutral-800" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+        </svg>
+      </button>
+
+      <!-- Center: Brand Logo (Triple-Tap within 1.5s to open Hidden Owner Admin Panel) -->
+      <button id="brand-logo-btn" type="button" aria-label="LuxeStyle Fashion" class="flex flex-col items-center leading-none select-none focus:outline-none active:scale-95 transition px-2 py-1">
+        <div class="relative flex items-center justify-center">
+          <!-- Minimalist Santa Hat SVG Icon -->
+          <svg class="w-5 h-5 -mb-1 -mr-0.5 transform -rotate-12 shrink-0" viewBox="0 0 32 32" fill="none">
+            <path d="M4 22C7 10 18 6 26 14C27.5 15.5 28 18 28 18L24 19C23.5 17 22 15 19 14C14 12.5 9 15 7 22H4Z" fill="#FC2779"/>
+            <path d="M4 22C7 10 16 6 22 11C17 10 10 13 7 22H4Z" fill="#6B0F2B" fill-opacity="0.35"/>
+            <rect x="3" y="21" width="16" height="4.5" rx="2.25" fill="#FFFFFF" stroke="#E5E5E5" stroke-width="0.8"/>
+            <circle cx="27.5" cy="19.5" r="3" fill="#FFFFFF" stroke="#E5E5E5" stroke-width="0.8"/>
+          </svg>
+          <span class="font-display text-[15px] font-semibold tracking-[0.2em] text-neutral-900">LUXESTYLE</span>
+        </div>
+        <span class="text-[8px] font-medium tracking-[0.35em] text-maroon mt-0.5 uppercase">Fashion</span>
+      </button>
+
+      <!-- Right: Search & Shopping Bag Icons -->
+      <div class="flex items-center space-x-0.5 -mr-1.5">
+        <button id="search-open-btn" type="button" aria-label="Search" class="p-2 rounded-lg hover:bg-neutral-100 active:scale-95 transition">
+          <svg class="w-5 h-5 text-neutral-800" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+            <circle cx="11" cy="11" r="7"/>
+            <path stroke-linecap="round" d="M20 20l-3.5-3.5"/>
+          </svg>
+        </button>
+        <button id="cart-open-btn" type="button" aria-label="Shopping bag" class="p-2 rounded-lg hover:bg-neutral-100 active:scale-95 transition relative">
+          <svg class="w-5 h-5 text-neutral-800" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 7h12l1 13H5L6 7z"/>
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 7V6a3 3 0 016 0v1"/>
+          </svg>
+          <span id="cart-badge" class="absolute top-0.5 right-0.5 min-w-[16px] h-4 px-1 rounded-full bg-nykaa text-white text-[9px] font-bold flex items-center justify-center">0</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- SEARCH OVERLAY -->
+    <div id="search-overlay" class="hidden fixed inset-x-0 top-0 z-50 flex justify-center">
+      <div class="w-full max-w-[430px] bg-white shadow-lg border-b border-borderLight p-4">
+        <div class="flex items-center gap-2">
+          <div class="flex-1 flex items-center bg-editorialGray border border-borderLight rounded-full px-3.5 py-2">
+            <svg class="w-4 h-4 text-neutral-400 mr-2 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <circle cx="11" cy="11" r="7"/><path stroke-linecap="round" d="M20 20l-3.5-3.5"/>
+            </svg>
+            <input id="search-input" type="text" placeholder="Search sarees, suits, jackets, shoes..." class="bg-transparent w-full text-xs text-neutral-800 placeholder-neutral-400 focus:outline-none" />
+          </div>
+          <button id="search-close-btn" type="button" class="text-xs font-medium text-maroon px-2 py-2">Cancel</button>
+        </div>
+        <div id="search-results" class="mt-3 max-h-60 overflow-y-auto space-y-2"></div>
+      </div>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <main class="pb-12 w-full overflow-x-hidden">
+
+      <!-- 3. RETRO STRIPED FESTIVE OFFER BANNER -->
+      <section class="festive-stripes px-4 py-5 border-b border-borderLight">
+        <div class="relative mx-auto max-w-[330px] bg-[#FFF8F2] border-2 border-maroon rounded-2xl rounded-b-[2.6rem] px-5 pt-4 pb-5 text-center shadow-md">
+          <span class="inline-block bg-maroon text-white text-[9px] font-display font-semibold tracking-[0.16em] uppercase px-3 py-1 rounded-full -mt-7 shadow-sm">
+            Christmas &amp; New Year Sale
+          </span>
+          <p class="mt-2 font-display text-[11px] font-medium tracking-[0.22em] text-neutral-600 uppercase">Flat</p>
+          <h1 class="font-display text-[28px] leading-tight font-bold tracking-tight text-neutral-900">
+            ₹1,350/- <span class="text-nykaa">OFF</span>
+          </h1>
+          <span class="inline-block mt-2 bg-maroon text-white text-[9px] font-display font-semibold tracking-[0.16em] uppercase px-3.5 py-1 rounded-full shadow-sm">
+            On Any 3 Products
+          </span>
+        </div>
+      </section>
+
+      <!-- 4. CIRCULAR CATEGORY ICONS BAR -->
+      <section class="bg-white border-b border-borderLight pt-5 pb-4">
+        <div id="circular-categories" class="flex gap-4 overflow-x-auto no-scrollbar px-4 snap-x snap-mandatory"></div>
+      </section>
+
+      <!-- 5. WOMEN-PRIORITY EDITORIAL SECTIONS -->
+      <section id="sec-womens" class="pt-7 pb-4 scroll-mt-16">
+        <div class="text-center px-4 mb-5">
+          <h2 class="font-display text-[15px] font-medium tracking-[0.14em] uppercase text-neutral-900">The Women's Fine Line</h2>
+          <a href="#sec-womens" class="inline-block mt-1.5 text-[12px] text-neutral-600 border-b border-neutral-400 pb-0.5 hover:text-nykaa hover:border-nykaa transition">Explore Women's Collection</a>
+        </div>
+        <div class="flex gap-3 overflow-x-auto snap-x snap-mandatory px-4 pb-2 no-scrollbar" id="carousel-womens"></div>
+      </section>
+
+      <section id="sec-ethnic" class="pt-6 pb-4 scroll-mt-16">
+        <div class="text-center px-4 mb-5">
+          <h2 class="font-display text-[15px] font-medium tracking-[0.14em] uppercase text-neutral-900">Sarees, Suits &amp; Festive Wear</h2>
+          <a href="#sec-ethnic" class="inline-block mt-1.5 text-[12px] text-neutral-600 border-b border-neutral-400 pb-0.5 hover:text-nykaa hover:border-nykaa transition">Explore Ethnic Edit</a>
+        </div>
+        <div class="flex gap-3 overflow-x-auto snap-x snap-mandatory px-4 pb-2 no-scrollbar" id="carousel-ethnic"></div>
+      </section>
+
+      <section id="sec-coords" class="pt-6 pb-4 scroll-mt-16">
+        <div class="text-center px-4 mb-5">
+          <h2 class="font-display text-[15px] font-medium tracking-[0.14em] uppercase text-neutral-900">Co-ord Sets &amp; Modern Dresses</h2>
+          <a href="#sec-coords" class="inline-block mt-1.5 text-[12px] text-neutral-600 border-b border-neutral-400 pb-0.5 hover:text-nykaa hover:border-nykaa transition">Explore Co-ords</a>
+        </div>
+        <div class="flex gap-3 overflow-x-auto snap-x snap-mandatory px-4 pb-2 no-scrollbar" id="carousel-coords"></div>
+      </section>
+
+      <!-- Winter Jackets with Women / Men Toggle Tabs -->
+      <section id="sec-jackets" class="pt-6 pb-4 scroll-mt-16">
+        <div class="text-center px-4 mb-4">
+          <h2 class="font-display text-[15px] font-medium tracking-[0.14em] uppercase text-neutral-900">Winter Jackets &amp; Outerwear</h2>
+          <a href="#sec-jackets" class="inline-block mt-1.5 text-[12px] text-neutral-600 border-b border-neutral-400 pb-0.5 hover:text-nykaa hover:border-nykaa transition">Explore Jackets</a>
+          <div class="mt-4 inline-flex p-1 bg-editorialGray border border-borderLight rounded-full">
+            <button type="button" data-tab="women" class="jacket-tab px-5 py-1.5 text-[11px] font-medium rounded-full bg-maroon text-white shadow-sm transition">Women</button>
+            <button type="button" data-tab="men" class="jacket-tab px-5 py-1.5 text-[11px] font-medium rounded-full text-neutral-600 hover:text-neutral-900 transition">Men</button>
+          </div>
+        </div>
+        <div class="flex gap-3 overflow-x-auto snap-x snap-mandatory px-4 pb-2 no-scrollbar" id="carousel-jackets"></div>
+      </section>
+
+      <section id="sec-shoes" class="pt-6 pb-4 scroll-mt-16">
+        <div class="text-center px-4 mb-5">
+          <h2 class="font-display text-[15px] font-medium tracking-[0.14em] uppercase text-neutral-900">Premium Footwear &amp; Shoes</h2>
+          <a href="#sec-shoes" class="inline-block mt-1.5 text-[12px] text-neutral-600 border-b border-neutral-400 pb-0.5 hover:text-nykaa hover:border-nykaa transition">Explore Shoes</a>
+        </div>
+        <div class="flex gap-3 overflow-x-auto snap-x snap-mandatory px-4 pb-2 no-scrollbar" id="carousel-shoes"></div>
+      </section>
+
+      <section id="sec-mens" class="pt-6 pb-4 scroll-mt-16">
+        <div class="text-center px-4 mb-5">
+          <h2 class="font-display text-[15px] font-medium tracking-[0.14em] uppercase text-neutral-900">Men's Classic Edit</h2>
+          <a href="#sec-mens" class="inline-block mt-1.5 text-[12px] text-neutral-600 border-b border-neutral-400 pb-0.5 hover:text-nykaa hover:border-nykaa transition">Explore Men's Wear</a>
+        </div>
+        <div class="flex gap-3 overflow-x-auto snap-x snap-mandatory px-4 pb-2 no-scrollbar" id="carousel-mens"></div>
+      </section>
+
+      <!-- Top Picks 2-Column Grid -->
+      <section id="sec-top-picks" class="pt-6 pb-4 px-4 scroll-mt-16">
+        <div class="text-center mb-5">
+          <h2 class="font-display text-[15px] font-medium tracking-[0.14em] uppercase text-neutral-900">Top Picks This Week</h2>
+          <a href="#sec-top-picks" class="inline-block mt-1.5 text-[12px] text-neutral-600 border-b border-neutral-400 pb-0.5 hover:text-nykaa hover:border-nykaa transition">View All</a>
+        </div>
+        <div class="grid grid-cols-2 gap-3" id="grid-top-picks"></div>
+      </section>
+    </main>
+
+    <!-- 6. EDITORIAL FOOTER -->
+    <footer class="border-t border-borderLight bg-white px-5 pt-10 pb-24 text-neutral-700">
+      <div class="grid grid-cols-2 gap-6 mb-8">
+        <div>
+          <h4 class="font-display text-[11px] font-semibold tracking-[0.15em] uppercase text-neutral-900 mb-3.5">Quick Links</h4>
+          <ul class="space-y-2.5 text-[12px] text-neutral-500">
+            <li><a href="#sec-womens" class="hover:text-nykaa transition">About Us</a></li>
+            <li><a href="#sec-womens" class="hover:text-nykaa transition">Contact Us</a></li>
+            <li><a href="#sec-top-picks" class="hover:text-nykaa transition">What's Trending</a></li>
+            <li><a href="#sec-womens" class="hover:text-nykaa transition">Women's Collection</a></li>
+            <li><a href="#sec-ethnic" class="hover:text-nykaa transition">New Year Offers</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="font-display text-[11px] font-semibold tracking-[0.15em] uppercase text-neutral-900 mb-3.5">Popular Searches</h4>
+          <ul class="space-y-2.5 text-[12px] text-neutral-500">
+            <li><a href="#sec-ethnic" class="hover:text-nykaa transition">Women's Suits</a></li>
+            <li><a href="#sec-ethnic" class="hover:text-nykaa transition">Designer Sarees</a></li>
+            <li><a href="#sec-coords" class="hover:text-nykaa transition">Co-ord Sets</a></li>
+            <li><a href="#sec-jackets" class="hover:text-nykaa transition">Winter Jackets</a></li>
+            <li><a href="#sec-shoes" class="hover:text-nykaa transition">Premium Shoes</a></li>
+            <li><a href="#sec-mens" class="hover:text-nykaa transition">Men's Wear</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="mb-7">
+        <h4 class="font-display text-[11px] font-semibold tracking-[0.15em] uppercase text-neutral-900 mb-3">Support</h4>
+        <ul class="space-y-2 text-[12px] text-neutral-500">
+          <li>Shipping Policy: 3–7 Days All India Delivery</li>
+          <li>Return &amp; Exchange</li>
+          <li>Privacy Policy</li>
+          <li>Terms &amp; Conditions</li>
+        </ul>
+      </div>
+
+      <div class="bg-editorialGray border border-borderLight rounded-xl p-4 mb-6">
+        <p class="font-display text-[10px] font-semibold tracking-[0.14em] uppercase text-maroon mb-1.5">Store Address</p>
+        <p class="text-[12px] leading-relaxed text-neutral-600">
+          Shop No. 14, Ground Floor, Navrangpura, CG Road, Ahmedabad, Gujarat 380009
+        </p>
+        <p class="text-[12px] text-neutral-700 mt-2 font-medium">
+          WhatsApp:
+          <button type="button" onclick="openWhatsApp()" class="text-maroon underline underline-offset-2 hover:text-nykaa transition">+91 9999964460</button>
+        </p>
+      </div>
+
+      <div class="flex items-center justify-between pt-4 border-t border-borderLight">
+        <p class="text-[10px] tracking-[0.12em] uppercase text-neutral-400">© 2026 LUXESTYLE FASHION</p>
+        <span class="text-[10px] text-neutral-400">Gujarat, India</span>
+      </div>
+    </footer>
+
+    <!-- 7. FLOATING WHATSAPP & TRUST PILL -->
+    <div class="fixed bottom-4 right-4 z-40 flex flex-col items-end gap-2 pointer-events-none">
+      <button type="button" onclick="openWhatsApp()" aria-label="Chat on WhatsApp" class="pointer-events-auto w-12 h-12 rounded-full bg-[#25D366] text-white shadow-lg flex items-center justify-center hover:scale-105 active:scale-95 transition">
+        <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24">
+          <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981z"/>
+        </svg>
+      </button>
+      <div class="pointer-events-auto bg-white/95 backdrop-blur border border-borderLight shadow-md rounded-full px-3 py-1.5 flex items-center gap-1.5">
+        <span class="w-4 h-4 rounded-full bg-pink-50 flex items-center justify-center text-nykaa">
+          <svg class="w-2.5 h-2.5 fill-current" viewBox="0 0 24 24"><path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/></svg>
+        </span>
+        <span class="text-[10px] font-medium text-neutral-700 whitespace-nowrap">Top Quality Store</span>
+      </div>
+    </div>
+
+    <!-- LEFT SLIDE-OUT MENU DRAWER -->
+    <div id="menu-backdrop" class="hidden fixed inset-0 bg-black/40 z-50"></div>
+    <aside id="menu-drawer" class="fixed top-0 left-0 h-full w-72 max-w-[82vw] bg-white z-50 transform -translate-x-full transition-transform duration-300 shadow-2xl flex flex-col">
+      <div class="px-5 h-14 border-b border-borderLight flex items-center justify-between">
+        <span class="font-display text-xs font-semibold tracking-[0.2em] uppercase text-maroon">LuxeStyle Menu</span>
+        <button id="menu-close-btn" type="button" class="p-1.5 rounded-lg hover:bg-neutral-100">
+          <svg class="w-5 h-5 text-neutral-700" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <nav class="p-5 flex-1 overflow-y-auto space-y-1">
+        <a href="#sec-womens" class="menu-link block py-2.5 text-sm font-medium text-neutral-900 border-b border-borderLight">Women's Edit</a>
+        <a href="#sec-ethnic" class="menu-link block py-2.5 text-sm text-neutral-700 border-b border-borderLight">Sarees &amp; Suits</a>
+        <a href="#sec-coords" class="menu-link block py-2.5 text-sm text-neutral-700 border-b border-borderLight">Co-ord Sets</a>
+        <a href="#sec-jackets" class="menu-link block py-2.5 text-sm text-neutral-700 border-b border-borderLight">Winter Jackets</a>
+        <a href="#sec-shoes" class="menu-link block py-2.5 text-sm text-neutral-700 border-b border-borderLight">Footwear &amp; Shoes</a>
+        <a href="#sec-mens" class="menu-link block py-2.5 text-sm text-neutral-700 border-b border-borderLight">Men's Classic</a>
+      </nav>
+      <div class="p-5 bg-editorialGray border-t border-borderLight text-[11px] text-neutral-500">
+        All India Delivery in 3–7 Days<br/>
+        <span class="text-maroon font-medium">WhatsApp: +91 9999964460</span>
+      </div>
+    </aside>
+
+    <!-- RIGHT SLIDE-OVER SHOPPING BAG DRAWER -->
+    <div id="cart-backdrop" class="hidden fixed inset-0 bg-black/40 z-50"></div>
+    <aside id="cart-drawer" class="fixed top-0 right-0 h-full w-80 max-w-[88vw] bg-white z-50 transform translate-x-full transition-transform duration-300 shadow-2xl flex flex-col">
+      <div class="px-5 h-14 border-b border-borderLight flex items-center justify-between">
+        <span class="font-display text-xs font-semibold tracking-[0.16em] uppercase text-neutral-900">Your Bag (<span id="cart-drawer-count">0</span>)</span>
+        <button id="cart-close-btn" type="button" class="p-1.5 rounded-lg hover:bg-neutral-100">
+          <svg class="w-5 h-5 text-neutral-700" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div id="cart-items-container" class="flex-1 overflow-y-auto p-4 space-y-3"></div>
+      <div id="cart-footer" class="hidden border-t border-borderLight p-4 bg-white">
+        <div class="flex items-center justify-between mb-3">
+          <span class="text-xs text-neutral-500">Total Amount</span>
+          <span id="cart-total-price" class="font-display text-sm font-bold text-neutral-900">₹0</span>
+        </div>
+        <button id="cart-whatsapp-checkout" type="button" class="w-full bg-[#25D366] text-white font-display text-xs font-semibold tracking-wider uppercase py-3 rounded-full shadow hover:opacity-95 transition">
+          Order All on WhatsApp
+        </button>
+      </div>
+    </aside>
+
+    <!-- 8. HIDDEN TRIPLE-TAP OWNER ADMIN PANEL (BULK QUEUE + 3-PHOTO UPLOAD) -->
+    <div id="admin-modal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
+      <div class="w-full max-w-[430px] max-h-[92vh] bg-white rounded-t-3xl sm:rounded-2xl shadow-2xl flex flex-col overflow-hidden">
+        <!-- Header -->
+        <div class="px-5 py-3.5 bg-gradient-to-r from-maroon to-nykaa text-white flex items-center justify-between shrink-0">
+          <div>
+            <p class="font-display text-xs font-bold tracking-[0.16em] uppercase">Owner Admin Panel</p>
+            <p class="text-[10px] text-pink-100">Bulk add &amp; manage 3-photo products</p>
+          </div>
+          <button id="admin-close-btn" type="button" class="p-1.5 rounded-full bg-white/15 hover:bg-white/25">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+          </button>
+        </div>
+
+        <!-- Scrollable Body -->
+        <div class="p-4 overflow-y-auto space-y-5 flex-1">
+          <form id="add-product-form" class="space-y-3" novalidate>
+            <h3 class="font-display text-[11px] font-semibold tracking-wider uppercase text-maroon">Add New Product</h3>
+
+            <div>
+              <label class="block text-[10px] font-medium text-neutral-500 mb-1">Product Title / Name *</label>
+              <input id="p-title" type="text" placeholder="e.g. Floral Pink Festive Suit" class="w-full text-xs border border-borderLight rounded-lg px-3 py-2 focus:outline-none focus:border-nykaa" />
+            </div>
+
+            <div class="grid grid-cols-2 gap-2.5">
+              <div>
+                <label class="block text-[10px] font-medium text-neutral-500 mb-1">Category *</label>
+                <select id="p-category" class="w-full text-xs border border-borderLight rounded-lg px-2.5 py-2 bg-white focus:outline-none focus:border-nykaa">
+                  <option value="womens">Women's Edit</option>
+                  <option value="ethnic">Sarees &amp; Suits</option>
+                  <option value="coords">Co-ord Sets</option>
+                  <option value="jackets-women">Winter Jackets (Women)</option>
+                  <option value="jackets-men">Winter Jackets (Men)</option>
+                  <option value="shoes">Footwear &amp; Shoes</option>
+                  <option value="mens">Men's Classic</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-[10px] font-medium text-neutral-500 mb-1">Custom Badge (optional)</label>
+                <input id="p-badge" type="text" placeholder="e.g. BESTSELLER" class="w-full text-xs border border-borderLight rounded-lg px-3 py-2 focus:outline-none focus:border-nykaa" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2.5">
+              <div>
+                <label class="block text-[10px] font-medium text-neutral-500 mb-1">Selling Price (₹) *</label>
+                <input id="p-price" type="number" min="1" placeholder="1499" class="w-full text-xs border border-borderLight rounded-lg px-3 py-2 focus:outline-none focus:border-nykaa" />
+              </div>
+              <div>
+                <label class="block text-[10px] font-medium text-neutral-500 mb-1">MRP / Original (₹)</label>
+                <input id="p-mrp" type="number" min="1" placeholder="1999" class="w-full text-xs border border-borderLight rounded-lg px-3 py-2 focus:outline-none focus:border-nykaa" />
+              </div>
+            </div>
+
+            <!-- 3 Photo Upload Slots -->
+            <div>
+              <label class="block text-[10px] font-medium text-neutral-500 mb-1.5">3 Product Photos (Upload or Paste URL)</label>
+              <div class="grid grid-cols-3 gap-2" id="photo-upload-slots"></div>
+              <p class="text-[9px] text-neutral-400 mt-1">Photos are auto-compressed for fast saving on mobile.</p>
+            </div>
+
+            <!-- Bulk Queue Action Buttons -->
+            <div class="grid grid-cols-2 gap-2">
+              <button type="button" id="add-to-queue-btn" class="w-full bg-white border-2 border-maroon text-maroon font-display text-[11px] font-semibold tracking-wider uppercase py-2.5 rounded-xl hover:bg-pink-50 active:scale-[0.98] transition">
+                + Add to Queue
+              </button>
+              <button type="submit" id="save-all-btn" class="w-full bg-gradient-to-r from-maroon to-nykaa text-white font-display text-[11px] font-semibold tracking-wider uppercase py-2.5 rounded-xl shadow hover:opacity-95 active:scale-[0.98] transition">
+                Save All (0)
+              </button>
+            </div>
+          </form>
+
+          <!-- Pending Queue List -->
+          <div id="pending-queue-section" class="hidden pt-3 border-t border-borderLight">
+            <div class="flex items-center justify-between mb-2">
+              <h3 class="font-display text-[11px] font-semibold tracking-wider uppercase text-nykaa">Pending Queue (<span id="queue-count">0</span>)</h3>
+              <button type="button" id="clear-queue-btn" class="text-[10px] text-neutral-500 underline hover:text-red-600">Clear Queue</button>
+            </div>
+            <div id="pending-queue-list" class="space-y-2 max-h-44 overflow-y-auto"></div>
+          </div>
+
+          <!-- Saved Products List -->
+          <div class="pt-4 border-t border-borderLight">
+            <div class="flex items-center justify-between mb-2.5">
+              <h3 class="font-display text-[11px] font-semibold tracking-wider uppercase text-neutral-800">Saved Products (<span id="saved-count">0</span>)</h3>
+            </div>
+            <div id="admin-products-list" class="space-y-2"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 9. AMAZON / FLIPKART STYLE 3-PHOTO PRODUCT DETAIL MODAL -->
+    <div id="product-modal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
+      <div class="w-full max-w-[430px] max-h-[92vh] bg-white rounded-t-3xl sm:rounded-2xl shadow-2xl flex flex-col overflow-hidden">
+        <div class="relative flex-1 overflow-y-auto">
+          <button id="pm-close-btn" type="button" class="absolute top-3 right-3 z-10 w-8 h-8 rounded-full bg-white/90 shadow flex items-center justify-center hover:bg-white">
+            <svg class="w-4 h-4 text-neutral-800" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+          </button>
+
+          <!-- Main Large Image (3:4, object-position: top center, swipe support) -->
+          <div id="pm-main-img-wrap" class="product-img-box select-none">
+            <img id="pm-main-img" src="" alt="Product" />
+            <span id="pm-photo-counter" class="absolute bottom-2.5 right-2.5 bg-black/60 text-white text-[10px] font-medium px-2 py-0.5 rounded-full">1 / 1</span>
+          </div>
+
+          <!-- 3 Clickable Thumbnails -->
+          <div id="pm-thumbs" class="flex gap-2.5 px-4 pt-3 pb-1"></div>
+
+          <!-- Product Info -->
+          <div class="p-4">
+            <h2 id="pm-title" class="font-display text-base font-semibold text-neutral-900 leading-snug"></h2>
+            <div class="flex items-center flex-wrap gap-2 mt-2">
+              <span id="pm-price" class="font-display text-lg font-bold text-neutral-900"></span>
+              <span id="pm-mrp" class="text-xs text-neutral-400 line-through"></span>
+              <span id="pm-badge" class="px-2.5 py-0.5 rounded-full bg-maroon text-white text-[9px] font-display font-semibold uppercase tracking-wider"></span>
+            </div>
+
+            <div class="mt-3 flex items-center gap-1.5 text-[11px] text-neutral-600 bg-pink-50/70 border border-pink-100 rounded-lg px-3 py-2">
+              <span class="text-nykaa font-bold">✓</span>
+              <span>All India Delivery in 3–7 Days &nbsp;|&nbsp; Ahmedabad Store Dispatch</span>
+            </div>
+
+            <div class="mt-4 grid grid-cols-2 gap-2.5">
+              <button id="pm-add-bag-btn" type="button" class="bg-maroon text-white font-display text-[11px] font-semibold tracking-wider uppercase py-3 rounded-xl hover:bg-nykaa transition active:scale-95">
+                Add to Bag
+              </button>
+              <button id="pm-whatsapp-btn" type="button" class="bg-[#25D366] text-white font-display text-[11px] font-semibold tracking-wider uppercase py-3 rounded-xl hover:opacity-95 transition active:scale-95">
+                Order WhatsApp
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TOAST -->
+    <div id="toast" class="hidden fixed bottom-20 left-1/2 -translate-x-1/2 z-[60] bg-neutral-900/95 text-white text-[11px] px-4 py-2.5 rounded-full shadow-xl max-w-[90vw] text-center pointer-events-none"></div>
+
+  </div>
+
+  <!-- SINGLE CLEAN SCRIPT BLOCK -->
+  <script>
+    (function () {
+      'use strict';
+
+      const DB_NAME = 'LuxeStyleDB';
+      const DB_STORE = 'products';
+      const STORAGE_KEY = 'luxestyle_products_v2';
+      const CART_KEY = 'luxestyle_cart_v2';
+      const WA_NUMBER = '919999964460';
+
+      let dbInstance = null;
+      let products = [];
+      let pendingQueue = [];
+      let cart = [];
+      let activeJacketTab = 'women';
+      let currentModalProduct = null;
+      let currentModalPhotoIndex = 0;
+      let uploadedPhotos = ['', '', ''];
+      let toastTimer = null;
+      let tapCount = 0;
+      let tapTimer = null;
+
+      try {
+        cart = JSON.parse(localStorage.getItem(CART_KEY) || '[]');
+      } catch (e) {
+        cart = [];
+      }
+
+      // --- SAFE HELPERS ---
+      function escapeHtml(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function buildWhatsAppUrl(text) {
+        return 'https://' + 'wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(text);
+      }
+
+      window.openWhatsApp = function (customText) {
+        const msg = customText || 'Hi LuxeStyle Fashion, I have a query regarding your Christmas & New Year collection.';
+        window.open(buildWhatsAppUrl(msg), '_blank');
+      };
+
+      function openToast(msg) {
+        const t = document.getElementById('toast');
+        if (!t) return;
+        t.textContent = msg;
+        t.classList.remove('hidden');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          t.classList.add('hidden');
+        }, 2400);
+      }
+
+      function getBadgeText(p) {
+        if (p.badge) return p.badge;
+        if (p.mrp && p.mrp > p.price) {
+          const pct = Math.round(((p.mrp - p.price) / p.mrp) * 100);
+          return pct >= 5 ? pct + '% OFF' : '₹' + (p.mrp - p.price) + ' OFF';
+        }
+        return 'SALE';
+      }
+
+      // --- INDEXEDDB + LOCALSTORAGE FALLBACK ---
+      function openDatabase() {
+        return new Promise(function (resolve) {
+          if (!window.indexedDB) {
+            resolve(null);
+            return;
+          }
+          try {
+            const req = indexedDB.open(DB_NAME, 1);
+            req.onupgradeneeded = function (e) {
+              const db = e.target.result;
+              if (!db.objectStoreNames.contains(DB_STORE)) {
+                db.createObjectStore(DB_STORE, { keyPath: 'id' });
+              }
+            };
+            req.onsuccess = function (e) {
+              dbInstance = e.target.result;
+              resolve(dbInstance);
+            };
+            req.onerror = function () { resolve(null); };
+          } catch (err) {
+            resolve(null);
+          }
+        });
+      }
+
+      async function loadProductsFromStorage() {
+        await openDatabase();
+        if (dbInstance) {
+          try {
+            const loaded = await new Promise(function (resolve, reject) {
+              const tx = dbInstance.transaction(DB_STORE, 'readonly');
+              const store = tx.objectStore(DB_STORE);
+              const req = store.getAll();
+              req.onsuccess = function () { resolve(req.result || []); };
+              req.onerror = function () { reject(req.error); };
+            });
+            products = loaded.sort(function (a, b) {
+              return (b.createdAt || 0) - (a.createdAt || 0);
+            });
+            return;
+          } catch (err) {
+            // Fall through
+          }
+        }
+        try {
+          products = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+        } catch (err) {
+          products = [];
+        }
+      }
+
+      async function persistProducts() {
+        let savedInDb = false;
+        if (dbInstance) {
+          try {
+            await new Promise(function (resolve, reject) {
+              const tx = dbInstance.transaction(DB_STORE, 'readwrite');
+              const store = tx.objectStore(DB_STORE);
+              store.clear();
+              products.forEach(function (p) { store.put(p); });
+              tx.oncomplete = function () { resolve(); };
+              tx.onerror = function () { reject(tx.error); };
+            });
+            savedInDb = true;
+          } catch (err) {
+            savedInDb = false;
+          }
+        }
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(products));
+          return true;
+        } catch (err) {
+          if (savedInDb) return true;
+          throw new Error('Storage full! Try removing old products or using smaller images.');
+        }
+      }
+
+      // --- CANVAS IMAGE COMPRESSION (max 600px, JPEG 0.65) ---
+      function compressImageFile(file, maxDim, quality) {
+        maxDim = maxDim || 600;
+        quality = quality || 0.65;
+        return new Promise(function (resolve, reject) {
+          const reader = new FileReader();
+          reader.onerror = function () { reject(new Error('Could not read image file.')); };
+          reader.onload = function (ev) {
+            const img = new Image();
+            img.onerror = function () { reject(new Error('Invalid image format.')); };
+            img.onload = function () {
+              let width = img.width;
+              let height = img.height;
+              if (width > maxDim || height > maxDim) {
+                if (width > height) {
+                  height = Math.round((height * maxDim) / width);
+                  width = maxDim;
+                } else {
+                  width = Math.round((width * maxDim) / height);
+                  height = maxDim;
+                }
+              }
+              const canvas = document.createElement('canvas');
+              canvas.width = width;
+              canvas.height = height;
+              const ctx = canvas.getContext('2d');
+              ctx.drawImage(img, 0, 0, width, height);
+              try {
+                resolve(canvas.toDataURL('image/jpeg', quality));
+              } catch (err) {
+                reject(new Error('Image compression failed.'));
+              }
+            };
+            img.src = ev.target.result;
+          };
+          reader.readAsDataURL(file);
+        });
+      }
+
+      // --- 1. TRIPLE-TAP LOGO TO OPEN ADMIN PANEL ---
+      document.getElementById('brand-logo-btn').addEventListener('click', function () {
+        tapCount++;
+        clearTimeout(tapTimer);
+        if (tapCount >= 3) {
+          tapCount = 0;
+          openAdminModal();
+          openToast('Admin Mode Unlocked');
+        } else {
+          tapTimer = setTimeout(function () { tapCount = 0; }, 1500);
+        }
+      });
+
+      // --- 2. CIRCULAR CATEGORY ICONS BAR ---
+      const circularCategories = [
+        { label: 'ALL PRODUCTS', target: '#sec-womens', svg: '<svg class="w-6 h-6 text-maroon" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></svg>' },
+        { label: "WOMEN'S EDIT", target: '#sec-womens', svg: '<svg class="w-6 h-6 text-nykaa" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 3h6l-1 5 4 12H6l4-12-1-5z"/></svg>' },
+        { label: 'SAREES & SUITS', target: '#sec-ethnic', svg: '<svg class="w-6 h-6 text-maroon" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 4h8l2 5-2 11H8L6 9l2-5z"/></svg>' },
+        { label: 'CO-ORD SETS', target: '#sec-coords', svg: '<svg class="w-6 h-6 text-maroon" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 4h6l1 3-1 3H6L5 7l1-3zM13 11h5l1 9h-2.5l-1-5-1 5H12l1-9z"/></svg>' },
+        { label: 'WINTER JACKETS', target: '#sec-jackets', svg: '<svg class="w-6 h-6 text-maroon" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 4l4 2 4-2 3 4-2 3v9H7v-9L5 8l3-4zM12 6v14"/></svg>' },
+        { label: 'FOOTWEAR', target: '#sec-shoes', svg: '<svg class="w-6 h-6 text-maroon" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 16h18v2a1 1 0 01-1 1H4a1 1 0 01-1-1v-2zM5 16l2-7 4 3 3-2 4 3 1 3"/></svg>' },
+        { label: "MEN'S CLASSIC", target: '#sec-mens', svg: '<svg class="w-6 h-6 text-maroon" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 4l3 2 3-2 4 3-2 4-1-1v10H8V10l-1 1-2-4 4-3z"/></svg>' }
+      ];
+
+      const catContainer = document.getElementById('circular-categories');
+      catContainer.innerHTML = circularCategories.map(function (cat, idx) {
+        return (
+          '<button type="button" data-target="' + cat.target + '" class="cat-item shrink-0 snap-start flex flex-col items-center w-[70px] group focus:outline-none">' +
+            '<div class="cat-circle ' + (idx === 0 ? 'active' : '') + ' w-[60px] h-[60px] rounded-full bg-editorialGray border border-borderLight shadow-sm flex items-center justify-center transition group-hover:border-nykaa">' +
+              cat.svg +
+            '</div>' +
+            '<span class="mt-2 text-[9px] leading-tight font-medium tracking-[0.06em] text-neutral-800 text-center uppercase">' + cat.label + '</span>' +
+          '</button>'
+        );
+      }).join('');
+
+      catContainer.querySelectorAll('.cat-item').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          catContainer.querySelectorAll('.cat-circle').forEach(function (c) { c.classList.remove('active'); });
+          btn.querySelector('.cat-circle').classList.add('active');
+          const targetEl = document.querySelector(btn.getAttribute('data-target'));
+          if (targetEl) targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+      });
+
+      // --- 3. RENDER STOREFRONT CARDS & PLACEHOLDERS ---
+      function ornamentSvg() {
+        return (
+          '<svg class="absolute top-0 right-2.5 w-4 h-7 ornament-sway pointer-events-none z-10" viewBox="0 0 20 34" fill="none">' +
+            '<line x1="10" y1="0" x2="10" y2="11" stroke="#B21A4A" stroke-width="1"/>' +
+            '<rect x="7.5" y="10" width="5" height="3" rx="0.8" fill="#6B0F2B"/>' +
+            '<circle cx="10" cy="20" r="7" fill="#FC2779"/>' +
+            '<circle cx="8" cy="17.5" r="2" fill="#FFFFFF" fill-opacity="0.45"/>' +
+          '</svg>'
+        );
+      }
+
+      function createPlaceholderCard(label, isGrid) {
+        const wClass = isGrid ? 'w-full' : 'shrink-0 w-[166px] snap-start';
+        return (
+          '<div class="' + wClass + ' flex flex-col">' +
+            '<div class="product-img-box rounded-xl border border-dashed border-pink-200 flex flex-col items-center justify-center p-3 text-center">' +
+              ornamentSvg() +
+              '<div class="w-10 h-10 rounded-full bg-white border border-borderLight shadow-sm flex items-center justify-center mb-2">' +
+                '<svg class="w-5 h-5 text-pink-300" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">' +
+                  '<rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path stroke-linecap="round" stroke-linejoin="round" d="M21 15l-5-5L5 21"/>' +
+                '</svg>' +
+              '</div>' +
+              '<span class="text-[9px] font-display tracking-[0.1em] uppercase text-neutral-400">Image Slot</span>' +
+              '<span class="text-[10px] text-neutral-500 mt-0.5">' + escapeHtml(label) + '</span>' +
+            '</div>' +
+            '<div class="mt-2.5 text-center px-1">' +
+              '<div class="h-3 w-4/5 mx-auto bg-neutral-100 rounded mb-1.5"></div>' +
+              '<div class="inline-block px-2.5 py-0.5 rounded-full bg-maroon/10 text-maroon text-[8px] font-display font-semibold tracking-wider uppercase">Offer Slot</div>' +
+            '</div>' +
+          '</div>'
+        );
+      }
+
+      function createProductCard(p, isGrid) {
+        const wClass = isGrid ? 'w-full' : 'shrink-0 w-[166px] snap-start';
+        const img = (p.photos && p.photos[0]) || '';
+        const badge = getBadgeText(p);
+        const mrpHtml = p.mrp && p.mrp > p.price
+          ? '<span class="text-[10px] text-neutral-400 line-through">₹' + escapeHtml(p.mrp) + '</span>'
+          : '';
+        return (
+          '<button type="button" onclick="openProductModal(\'' + escapeHtml(p.id) + '\')" class="' + wClass + ' text-left flex flex-col group focus:outline-none">' +
+            '<div class="product-img-box rounded-xl border border-borderLight shadow-sm">' +
+              ornamentSvg() +
+              '<img src="' + escapeHtml(img) + '" alt="' + escapeHtml(p.title) + '" class="group-hover:scale-[1.03] transition duration-300" />' +
+              (p.photos && p.photos.length > 1
+                ? '<span class="absolute bottom-2 left-2 bg-black/55 text-white text-[9px] px-1.5 py-0.5 rounded-full">' + p.photos.length + ' photos</span>'
+                : '') +
+            '</div>' +
+            '<div class="mt-2 px-0.5">' +
+              '<p class="text-[12px] font-medium text-neutral-900 leading-snug line-clamp-2 min-h-[32px]">' + escapeHtml(p.title) + '</p>' +
+              '<div class="flex items-center flex-wrap gap-1.5 mt-1">' +
+                '<span class="text-[12px] font-bold text-neutral-900">₹' + escapeHtml(p.price) + '</span>' +
+                mrpHtml +
+              '</div>' +
+              '<span class="inline-block mt-1 px-2 py-0.5 rounded-full bg-maroon text-white text-[9px] font-display font-semibold tracking-wider uppercase">' + escapeHtml(badge) + '</span>' +
+            '</div>' +
+          '</button>'
+        );
+      }
+
+      function renderSection(containerId, categoryKey, placeholders, isGrid) {
+        const el = document.getElementById(containerId);
+        if (!el) return;
+        const matched = products.filter(function (p) { return p.category === categoryKey; });
+        if (matched.length === 0) {
+          el.innerHTML = placeholders.map(function (lbl) {
+            return createPlaceholderCard(lbl, isGrid);
+          }).join('');
+        } else {
+          el.innerHTML = matched.map(function (p) {
+            return createProductCard(p, isGrid);
+          }).join('');
+        }
+      }
+
+      function renderAllSections() {
+        renderSection('carousel-womens', 'womens', ['Women Slot 1', 'Women Slot 2', 'Women Slot 3'], false);
+        renderSection('carousel-ethnic', 'ethnic', ['Saree Slot 1', 'Suit Slot 2', 'Kurta Slot 3'], false);
+        renderSection('carousel-coords', 'coords', ['Co-ord Slot 1', 'Dress Slot 2', 'Set Slot 3'], false);
+        renderSection(
+          'carousel-jackets',
+          activeJacketTab === 'women' ? 'jackets-women' : 'jackets-men',
+          activeJacketTab === 'women' ? ['W-Jacket 1', 'W-Jacket 2', 'W-Jacket 3'] : ['M-Jacket 1', 'M-Jacket 2', 'M-Jacket 3'],
+          false
+        );
+        renderSection('carousel-shoes', 'shoes', ['Heels Slot 1', 'Sneakers 2', 'Loafers 3'], false);
+        renderSection('carousel-mens', 'mens', ['Shirt Slot 1', 'Kurta Slot 2', 'Casual 3'], false);
+
+        const topEl = document.getElementById('grid-top-picks');
+        if (products.length === 0) {
+          topEl.innerHTML = ['Top Pick 1', 'Top Pick 2', 'Top Pick 3', 'Top Pick 4'].map(function (lbl) {
+            return createPlaceholderCard(lbl, true);
+          }).join('');
+        } else {
+          topEl.innerHTML = products.slice(0, 8).map(function (p) {
+            return createProductCard(p, true);
+          }).join('');
+        }
+      }
+
+      // Jacket toggle tabs
+      document.querySelectorAll('.jacket-tab').forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          activeJacketTab = tab.getAttribute('data-tab');
+          document.querySelectorAll('.jacket-tab').forEach(function (t) {
+            if (t === tab) {
+              t.classList.add('bg-maroon', 'text-white', 'shadow-sm');
+              t.classList.remove('text-neutral-600');
+            } else {
+              t.classList.remove('bg-maroon', 'text-white', 'shadow-sm');
+              t.classList.add('text-neutral-600');
+            }
+          });
+          renderSection(
+            'carousel-jackets',
+            activeJacketTab === 'women' ? 'jackets-women' : 'jackets-men',
+            activeJacketTab === 'women' ? ['W-Jacket 1', 'W-Jacket 2', 'W-Jacket 3'] : ['M-Jacket 1', 'M-Jacket 2', 'M-Jacket 3'],
+            false
+          );
+        });
+      });
+
+      // --- 4. ADMIN PANEL 3-PHOTO UPLOAD & BULK QUEUE ---
+      function renderUploadSlots() {
+        const container = document.getElementById('photo-upload-slots');
+        container.innerHTML = [0, 1, 2].map(function (i) {
+          const val = uploadedPhotos[i] || '';
+          const urlDisplay = val.startsWith('data:') ? '' : escapeHtml(val);
+          return (
+            '<div class="border border-dashed border-pink-200 rounded-lg p-1.5 bg-[#FFF9FB] flex flex-col gap-1">' +
+              '<div class="aspect-square rounded bg-white border border-borderLight overflow-hidden flex items-center justify-center relative">' +
+                (val
+                  ? '<img src="' + escapeHtml(val) + '" class="w-full h-full object-cover object-top" />' +
+                    '<button type="button" onclick="removePhotoSlot(' + i + ')" class="absolute top-0.5 right-0.5 w-4 h-4 rounded-full bg-black/70 text-white text-[9px] flex items-center justify-center">×</button>'
+                  : '<span class="text-[9px] text-neutral-400">Photo ' + (i + 1) + '</span>') +
+              '</div>' +
+              '<label class="text-[9px] text-center bg-white border border-borderLight rounded py-1 cursor-pointer hover:border-nykaa text-maroon font-medium">' +
+                'Upload' +
+                '<input type="file" accept="image/*" class="hidden" onchange="handleFileUpload(event, ' + i + ')" />' +
+              '</label>' +
+              '<input type="url" placeholder="or URL" value="' + urlDisplay + '" oninput="handleUrlInput(event, ' + i + ')" class="text-[9px] border border-borderLight rounded px-1.5 py-0.5 focus:outline-none focus:border-nykaa" />' +
+            '</div>'
+          );
+        }).join('');
+      }
+
+      window.handleFileUpload = async function (e, index) {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        try {
+          openToast('Compressing Photo ' + (index + 1) + '...');
+          const compressed = await compressImageFile(file, 600, 0.65);
+          uploadedPhotos[index] = compressed;
+          renderUploadSlots();
+          openToast('Photo ' + (index + 1) + ' ready!');
+        } catch (err) {
+          openToast(err.message || 'Failed to load photo.');
+        }
+      };
+
+      window.handleUrlInput = function (e, index) {
+        uploadedPhotos[index] = e.target.value.trim();
+      };
+
+      window.removePhotoSlot = function (index) {
+        uploadedPhotos[index] = '';
+        renderUploadSlots();
+      };
+
+      function readFormDraft(silent) {
+        const title = document.getElementById('p-title').value.trim();
+        const category = document.getElementById('p-category').value;
+        const priceVal = document.getElementById('p-price').value;
+        const price = Number(priceVal);
+        const mrp = Number(document.getElementById('p-mrp').value) || 0;
+        const badge = document.getElementById('p-badge').value.trim();
+        const photos = uploadedPhotos.filter(Boolean);
+
+        if (!title && !priceVal && photos.length === 0) return null;
+        if (!title) {
+          if (!silent) openToast('Please enter Product Title.');
+          return false;
+        }
+        if (!price || price <= 0) {
+          if (!silent) openToast('Please enter a valid Selling Price.');
+          return false;
+        }
+        if (photos.length === 0) {
+          if (!silent) openToast('Please add at least 1 product photo.');
+          return false;
+        }
+        return {
+          id: 'p_' + Date.now() + '_' + Math.floor(Math.random() * 10000),
+          title: title,
+          category: category,
+          price: price,
+          mrp: mrp,
+          badge: badge,
+          photos: photos,
+          createdAt: Date.now()
+        };
+      }
+
+      function clearAdminForm() {
+        document.getElementById('add-product-form').reset();
+        uploadedPhotos = ['', '', ''];
+        renderUploadSlots();
+      }
+
+      function updateQueueUI() {
+        const section = document.getElementById('pending-queue-section');
+        const list = document.getElementById('pending-queue-list');
+        const countEl = document.getElementById('queue-count');
+        const saveBtn = document.getElementById('save-all-btn');
+
+        countEl.textContent = pendingQueue.length;
+        saveBtn.textContent = 'Save All (' + pendingQueue.length + ')';
+
+        if (pendingQueue.length === 0) {
+          section.classList.add('hidden');
+          list.innerHTML = '';
+          return;
+        }
+
+        section.classList.remove('hidden');
+        list.innerHTML = pendingQueue.map(function (p, idx) {
+          return (
+            '<div class="flex items-center gap-2.5 p-2 border border-pink-200 rounded-lg bg-[#FFF9FB]">' +
+              '<img src="' + escapeHtml(p.photos[0] || '') + '" class="w-9 h-11 rounded object-cover object-top bg-white border border-borderLight shrink-0" />' +
+              '<div class="flex-1 min-w-0">' +
+                '<p class="text-[11px] font-medium text-neutral-900 truncate">' + escapeHtml(p.title) + '</p>' +
+                '<p class="text-[10px] text-neutral-500">₹' + escapeHtml(p.price) + ' • ' + escapeHtml(p.category) + ' • ' + p.photos.length + ' photo' + (p.photos.length > 1 ? 's' : '') + '</p>' +
+              '</div>' +
+              '<button type="button" onclick="removeFromQueue(' + idx + ')" class="text-[10px] font-medium text-red-600 px-2 py-1 rounded border border-red-200 bg-white hover:bg-red-50">×</button>' +
+            '</div>'
+          );
+        }).join('');
+      }
+
+      window.removeFromQueue = function (idx) {
+        pendingQueue.splice(idx, 1);
+        updateQueueUI();
+        openToast('Removed from queue');
+      };
+
+      document.getElementById('clear-queue-btn').addEventListener('click', function () {
+        pendingQueue = [];
+        updateQueueUI();
+        openToast('Queue cleared');
+      });
+
+      document.getElementById('add-to-queue-btn').addEventListener('click', function () {
+        const draft = readFormDraft(false);
+        if (!draft) return;
+        pendingQueue.push(draft);
+        clearAdminForm();
+        updateQueueUI();
+        openToast('Added to queue (' + pendingQueue.length + ' ready)');
+      });
+
+      function renderAdminProductsList() {
+        document.getElementById('saved-count').textContent = products.length;
+        const list = document.getElementById('admin-products-list');
+        if (products.length === 0) {
+          list.innerHTML = '<p class="text-[11px] text-neutral-400 text-center py-3">No products saved yet.</p>';
+          return;
+        }
+        list.innerHTML = products.map(function (p) {
+          return (
+            '<div class="flex items-center gap-2.5 p-2 border border-borderLight rounded-lg bg-editorialGray">' +
+              '<img src="' + escapeHtml((p.photos && p.photos[0]) || '') + '" class="w-10 h-12 rounded object-cover object-top bg-white border border-borderLight shrink-0" />' +
+              '<div class="flex-1 min-w-0">' +
+                '<p class="text-xs font-medium text-neutral-900 truncate">' + escapeHtml(p.title) + '</p>' +
+                '<p class="text-[10px] text-neutral-500">₹' + escapeHtml(p.price) + ' • ' + escapeHtml(p.category) + '</p>' +
+              '</div>' +
+              '<button type="button" onclick="deleteProduct(\'' + escapeHtml(p.id) + '\')" class="text-[10px] font-medium text-red-600 px-2 py-1 rounded border border-red-200 bg-white hover:bg-red-50">Delete</button>' +
+            '</div>'
+          );
+        }).join('');
+      }
+
+      window.deleteProduct = async function (id) {
+        products = products.filter(function (p) { return p.id !== id; });
+        try {
+          await persistProducts();
+          renderAdminProductsList();
+          renderAllSections();
+          openToast('Product deleted');
+        } catch (err) {
+          openToast(err.message || 'Could not delete product.');
+        }
+      };
+
+      document.getElementById('add-product-form').addEventListener('submit', async function (e) {
+        e.preventDefault();
+        const draft = readFormDraft(pendingQueue.length > 0);
+        if (draft === false && pendingQueue.length === 0) return;
+
+        const toSave = pendingQueue.slice();
+        if (draft && typeof draft === 'object') {
+          toSave.push(draft);
+        }
+
+        if (toSave.length === 0) {
+          openToast('Add a product to the form or queue first.');
+          return;
+        }
+
+        try {
+          products = toSave.reverse().concat(products);
+          await persistProducts();
+          pendingQueue = [];
+          clearAdminForm();
+          updateQueueUI();
+          renderAdminProductsList();
+          renderAllSections();
+          openToast('Saved ' + toSave.length + ' product' + (toSave.length > 1 ? 's' : '') + '!');
+        } catch (err) {
+          openToast(err.message || 'Error saving products.');
+        }
+      });
+
+      function openAdminModal() {
+        renderUploadSlots();
+        updateQueueUI();
+        renderAdminProductsList();
+        document.getElementById('admin-modal').classList.remove('hidden');
+      }
+
+      document.getElementById('admin-close-btn').addEventListener('click', function () {
+        document.getElementById('admin-modal').classList.add('hidden');
+      });
+
+      // --- 5. AMAZON / FLIPKART STYLE 3-PHOTO QUICK-VIEW MODAL ---
+      function updateModalPhoto(index) {
+        if (!currentModalProduct || !currentModalProduct.photos.length) return;
+        const total = currentModalProduct.photos.length;
+        currentModalPhotoIndex = (index + total) % total;
+        document.getElementById('pm-main-img').src = currentModalProduct.photos[currentModalPhotoIndex];
+        document.getElementById('pm-photo-counter').textContent = (currentModalPhotoIndex + 1) + ' / ' + total;
+        document.querySelectorAll('#pm-thumbs button').forEach(function (b, idx) {
+          if (idx === currentModalPhotoIndex) {
+            b.classList.add('thumb-active', 'border-nykaa');
+            b.classList.remove('border-borderLight');
+          } else {
+            b.classList.remove('thumb-active', 'border-nykaa');
+            b.classList.add('border-borderLight');
+          }
+        });
+      }
+
+      window.openProductModal = function (id) {
+        const p = products.find(function (x) { return x.id === id; });
+        if (!p) return;
+        currentModalProduct = p;
+        currentModalPhotoIndex = 0;
+
+        document.getElementById('pm-title').textContent = p.title;
+        document.getElementById('pm-price').textContent = '₹' + p.price;
+        document.getElementById('pm-mrp').textContent = p.mrp && p.mrp > p.price ? '₹' + p.mrp : '';
+        document.getElementById('pm-badge').textContent = getBadgeText(p);
+
+        const thumbsEl = document.getElementById('pm-thumbs');
+        thumbsEl.innerHTML = p.photos.map(function (url, idx) {
+          return (
+            '<button type="button" onclick="selectModalPhoto(' + idx + ')" class="w-16 h-20 rounded-lg overflow-hidden border-2 ' + (idx === 0 ? 'thumb-active border-nykaa' : 'border-borderLight') + ' bg-editorialGray shrink-0">' +
+              '<img src="' + escapeHtml(url) + '" class="w-full h-full object-cover object-top" />' +
+            '</button>'
+          );
+        }).join('');
+
+        updateModalPhoto(0);
+        document.getElementById('product-modal').classList.remove('hidden');
+      };
+
+      window.selectModalPhoto = function (idx) {
+        updateModalPhoto(idx);
+      };
+
+      // Touch swipe support on main product image
+      let touchStartX = 0;
+      const pmWrap = document.getElementById('pm-main-img-wrap');
+      pmWrap.addEventListener('touchstart', function (e) {
+        touchStartX = e.changedTouches[0].screenX;
+      }, { passive: true });
+      pmWrap.addEventListener('touchend', function (e) {
+        const dx = e.changedTouches[0].screenX - touchStartX;
+        if (Math.abs(dx) > 40 && currentModalProduct && currentModalProduct.photos.length > 1) {
+          updateModalPhoto(dx < 0 ? currentModalPhotoIndex + 1 : currentModalPhotoIndex - 1);
+        }
+      }, { passive: true });
+
+      document.getElementById('pm-close-btn').addEventListener('click', function () {
+        document.getElementById('product-modal').classList.add('hidden');
+      });
+
+      document.getElementById('pm-add-bag-btn').addEventListener('click', function () {
+        if (!currentModalProduct) return;
+        const existing = cart.find(function (c) { return c.id === currentModalProduct.id; });
+        if (existing) {
+          existing.qty++;
+        } else {
+          cart.push({
+            id: currentModalProduct.id,
+            title: currentModalProduct.title,
+            price: currentModalProduct.price,
+            photos: currentModalProduct.photos,
+            qty: 1
+          });
+        }
+        try {
+          localStorage.setItem(CART_KEY, JSON.stringify(cart));
+        } catch (err) {
+          // ignore
+        }
+        renderCart();
+        openToast('Added to bag!');
+      });
+
+      document.getElementById('pm-whatsapp-btn').addEventListener('click', function () {
+        if (!currentModalProduct) return;
+        window.openWhatsApp('Hi LuxeStyle Fashion, I want to order: *' + currentModalProduct.title + '* (Price: ₹' + currentModalProduct.price + '). Please confirm availability.');
+      });
+
+      // --- 6. SHOPPING BAG DRAWER ---
+      function saveCart() {
+        try {
+          localStorage.setItem(CART_KEY, JSON.stringify(cart));
+        } catch (err) {
+          // ignore
+        }
+      }
+
+      window.updateCartQty = function (id, delta) {
+        const item = cart.find(function (c) { return c.id === id; });
+        if (!item) return;
+        item.qty += delta;
+        if (item.qty <= 0) {
+          cart = cart.filter(function (c) { return c.id !== id; });
+        }
+        saveCart();
+        renderCart();
+      };
+
+      window.removeFromCart = function (id) {
+        cart = cart.filter(function (c) { return c.id !== id; });
+        saveCart();
+        renderCart();
+      };
+
+      function renderCart() {
+        const count = cart.reduce(function (sum, i) { return sum + i.qty; }, 0);
+        document.getElementById('cart-badge').textContent = count;
+        document.getElementById('cart-drawer-count').textContent = count;
+        const container = document.getElementById('cart-items-container');
+        const footer = document.getElementById('cart-footer');
+
+        if (cart.length === 0) {
+          container.innerHTML = '<div class="h-full flex flex-col items-center justify-center text-center p-6"><p class="font-display text-sm font-medium text-neutral-800">Your bag is empty</p><p class="text-xs text-neutral-400 mt-1">Add products to see them here.</p></div>';
+          footer.classList.add('hidden');
+          return;
+        }
+
+        const total = cart.reduce(function (s, i) { return s + i.price * i.qty; }, 0);
+        document.getElementById('cart-total-price').textContent = '₹' + total;
+        footer.classList.remove('hidden');
+
+        container.innerHTML = cart.map(function (item) {
+          return (
+            '<div class="flex gap-2.5 p-2 border border-borderLight rounded-lg bg-editorialGray">' +
+              '<img src="' + escapeHtml((item.photos && item.photos[0]) || '') + '" class="w-12 h-16 rounded object-cover object-top bg-white shrink-0" />' +
+              '<div class="flex-1 min-w-0">' +
+                '<p class="text-xs font-medium text-neutral-900 truncate">' + escapeHtml(item.title) + '</p>' +
+                '<p class="text-[11px] font-bold text-nykaa mt-0.5">₹' + escapeHtml(item.price) + '</p>' +
+                '<div class="flex items-center justify-between mt-1.5">' +
+                  '<div class="inline-flex items-center border border-borderLight bg-white rounded">' +
+                    '<button type="button" onclick="updateCartQty(\'' + escapeHtml(item.id) + '\', -1)" class="px-2 py-0.5 text-xs font-bold text-neutral-700">−</button>' +
+                    '<span class="px-2 text-[11px] font-medium">' + item.qty + '</span>' +
+                    '<button type="button" onclick="updateCartQty(\'' + escapeHtml(item.id) + '\', 1)" class="px-2 py-0.5 text-xs font-bold text-neutral-700">+</button>' +
+                  '</div>' +
+                  '<button type="button" onclick="removeFromCart(\'' + escapeHtml(item.id) + '\')" class="text-[10px] text-neutral-500 underline">Remove</button>' +
+                '</div>' +
+              '</div>' +
+            '</div>'
+          );
+        }).join('');
+      }
+
+      document.getElementById('cart-whatsapp-checkout').addEventListener('click', function () {
+        if (cart.length === 0) return;
+        const lines = cart.map(function (i) {
+          return '• ' + i.title + ' (₹' + i.price + ' × ' + i.qty + ')';
+        }).join('\n');
+        const total = cart.reduce(function (s, i) { return s + i.price * i.qty; }, 0);
+        window.openWhatsApp('Hi LuxeStyle Fashion, I want to place an order:\n' + lines + '\nTotal: ₹' + total);
+      });
+
+      // --- 7. DRAWER & SEARCH CONTROLS ---
+      const menuDrawer = document.getElementById('menu-drawer');
+      const menuBackdrop = document.getElementById('menu-backdrop');
+      document.getElementById('menu-open-btn').addEventListener('click', function () {
+        menuBackdrop.classList.remove('hidden');
+        menuDrawer.classList.remove('-translate-x-full');
+      });
+      function closeMenu() {
+        menuBackdrop.classList.add('hidden');
+        menuDrawer.classList.add('-translate-x-full');
+      }
+      document.getElementById('menu-close-btn').addEventListener('click', closeMenu);
+      menuBackdrop.addEventListener('click', closeMenu);
+      document.querySelectorAll('.menu-link').forEach(function (l) {
+        l.addEventListener('click', closeMenu);
+      });
+
+      const cartDrawer = document.getElementById('cart-drawer');
+      const cartBackdrop = document.getElementById('cart-backdrop');
+      document.getElementById('cart-open-btn').addEventListener('click', function () {
+        cartBackdrop.classList.remove('hidden');
+        cartDrawer.classList.remove('translate-x-full');
+      });
+      function closeCart() {
+        cartBackdrop.classList.add('hidden');
+        cartDrawer.classList.add('translate-x-full');
+      }
+      document.getElementById('cart-close-btn').addEventListener('click', closeCart);
+      cartBackdrop.addEventListener('click', closeCart);
+
+      const searchOverlay = document.getElementById('search-overlay');
+      const searchInput = document.getElementById('search-input');
+      const searchResults = document.getElementById('search-results');
+      document.getElementById('search-open-btn').addEventListener('click', function () {
+        searchOverlay.classList.remove('hidden');
+        setTimeout(function () { searchInput.focus(); }, 50);
+      });
+      document.getElementById('search-close-btn').addEventListener('click', function () {
+        searchOverlay.classList.add('hidden');
+        searchResults.innerHTML = '';
+      });
+      searchInput.addEventListener('input', function () {
+        const q = searchInput.value.trim().toLowerCase();
+        if (!q) { searchResults.innerHTML = ''; return; }
+        const hits = products.filter(function (p) { return p.title.toLowerCase().includes(q); });
+        searchResults.innerHTML = hits.length
+          ? hits.map(function (p) {
+              return (
+                '<button type="button" onclick="document.getElementById(\'search-overlay\').classList.add(\'hidden\'); openProductModal(\'' + escapeHtml(p.id) + '\')" class="w-full flex items-center gap-2.5 p-2 rounded-lg hover:bg-editorialGray text-left">' +
+                  '<img src="' + escapeHtml((p.photos && p.photos[0]) || '') + '" class="w-9 h-12 object-cover object-top rounded" />' +
+                  '<div><p class="text-xs font-medium text-neutral-900">' + escapeHtml(p.title) + '</p><p class="text-[10px] text-nykaa font-bold">₹' + escapeHtml(p.price) + '</p></div>' +
+                '</button>'
+              );
+            }).join('')
+          : '<p class="text-xs text-neutral-400 text-center py-2">No matching products found.</p>';
+      });
+
+      // --- 8. INIT ---
+      (async function init() {
+        await loadProductsFromStorage();
+        renderAllSections();
+        renderCart();
+      })();
+    })();
+  </script>
+</body>
+</html>
